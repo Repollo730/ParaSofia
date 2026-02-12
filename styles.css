@@ -1,0 +1,159 @@
+/* Reset y Estilos Generales */
+body {
+    background: linear-gradient(135deg, #E1F5FE 0%, #B3E5FC 100%);
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Nunito', sans-serif;
+    overflow: hidden;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.95);
+    width: 90%;
+    max-width: 600px;
+    height: 500px; 
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 176, 255, 0.2);
+    text-align: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+h1 {
+    color: #333;
+    font-size: 2rem;
+    font-weight: 800;
+    margin: 10px 0;
+}
+
+.gif-img {
+    width: 150px;
+    border-radius: 15px;
+    margin-bottom: 10px;
+}
+
+.center-img {
+    width: 180px;
+    height: auto;
+    margin: 15px 0;
+    display: block;
+}
+
+.btn-group {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+button {
+    padding: 12px 35px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    position: relative;
+    z-index: 10;
+}
+
+#yes-btn {
+    background-color: #29B6F6;
+    color: white;
+    box-shadow: 0 4px 15px rgba(41, 182, 246, 0.4);
+    /* Se quitó la escala fija en hover para que use la acumulada por JS */
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 0.3s; 
+}
+
+#yes-btn:hover {
+    background-color: #039BE5;
+}
+
+#no-btn {
+    background-color: #eeeeee;
+    color: #555;
+    position: absolute; 
+    transition: top 0.4s ease, left 0.4s ease;
+    z-index: 10;
+}
+
+.shy-text {
+    position: absolute;
+    bottom: 15px;
+    width: 100%;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #aaa;
+    left: 0;
+}
+
+/* Pantalla Final */
+.hidden {
+    display: none !important;
+}
+
+#success-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+.title-yay {
+    color: #0288D1;
+    font-size: 3.5rem;
+    margin: 0;
+    animation: popIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.love-msg {
+    font-size: 1.5rem;
+    color: #555;
+    margin: 5px 0;
+    font-weight: bold;
+}
+
+.love-msg-sub {
+    font-size: 1rem;
+    color: #888;
+    margin: 0;
+}
+
+.heartbeat {
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    15% { transform: scale(1.1); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.1); }
+    60% { transform: scale(1); }
+}
+
+@keyframes popIn {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+#confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+}
